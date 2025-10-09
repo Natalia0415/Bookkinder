@@ -11,7 +11,7 @@ import javax.persistence.Id;
 import javax.persistence.Table;
 
 @Entity
-@Table(name = "BOOKS_BOOKKINDER", schema = "ADMIN")
+@Table(name = "BOOKS_BOOKKINDER", schema = "BOOKKINDER")
 @Data
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class BookEntity {

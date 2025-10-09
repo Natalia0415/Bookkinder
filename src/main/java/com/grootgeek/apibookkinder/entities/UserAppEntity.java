@@ -6,7 +6,7 @@ import lombok.Data;
 import javax.persistence.*;
 
 @Entity
-@Table(name = "USERS_BOOKKINDER", schema = "ADMIN")
+@Table(name = "USERS_BOOKKINDER", schema = "BOOKKINDER")
 @Data
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class UserAppEntity {

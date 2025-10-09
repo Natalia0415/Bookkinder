@@ -10,7 +10,7 @@ import javax.persistence.Id;
 import javax.persistence.Table;
 
 @Entity
-@Table(name = "BD_APIBOOKKINDER", schema = "ADMIN")
+@Table(name = "BD_APIBOOKKINDER", schema = "BOOKKINDER")
 @Data
 public class UserAPIEntity {
 
