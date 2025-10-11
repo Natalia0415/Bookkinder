@@ -7,9 +7,8 @@ API BookKinder es una aplicación Spring Boot que proporciona una API REST para 
 ## Instalación
 
 1. Clona este repositorio en tu máquina local usando `git clone https://github.com/yourusername/api-bookkinder.git`
-2. Navega a la carpeta del proyecto usando `cd api-bookkinder`
 3. Compila el proyecto usando `mvn clean install`
-4. Inicia la aplicación usando `java -jar target/api-bookkinder-0.0.1-SNAPSHOT.jar`
+4. Inicia la aplicación usando `java -jar target/ApiBookKinder-1.0.0.jar`
 
 ## Uso
 
