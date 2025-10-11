@@ -1,15 +1,16 @@
 services:
-  oracle-db:
+  bookkinder-db:
     image: gvenzl/oracle-xe:21-slim
-    container_name: oracle-db
+    container_name: bookkinder-db
     ports:
       - "1521:1521"
     environment:
       ORACLE_PASSWORD: oracle
-      ORACLE_DATABASE: bookkinder
     volumes:
       - oracle-data:/opt/oracle/oradata
       - ./DB/Scripts_create_tables.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - bookkinder-net
 
   bookkinder-backend:
     build: .
@@ -17,11 +18,16 @@ services:
     ports:
       - "8082:8082"
     depends_on:
-      - oracle-db
+      - bookkinder-db
     environment:
-      SPRING_DATASOURCE_URL: jdbc:oracle:thin:@oracle-db:1521/bookkinder
+      SPRING_DATASOURCE_URL: jdbc:oracle:thin:@bookkinder-db:1521/XE
       SPRING_DATASOURCE_USERNAME: BOOKKINDER
       SPRING_DATASOURCE_PASSWORD: bookkinder123
-
+    networks:
+      - bookkinder-net
 volumes:
   oracle-data:
+    driver: local
+networks:
+  bookkinder-net:
+    driver: bridge
